@@ -25,7 +25,7 @@
     --wrap:1140px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; overflow-x:clip}
   body{
     margin:0; font-family:var(--sans); color:var(--ink);
     background:
@@ -182,6 +182,28 @@
   .appface .chip-list .ok{color:var(--sky); display:inline-flex; flex:none}
   .appface p{color:#c9d3db}
 
+  /* ---------- research question/finding/relevance ---------- */
+  .qfr{display:flex; flex-direction:column; gap:20px}
+  .qfr-item .lab{display:inline-block; font-weight:800; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--sky-dark); margin-bottom:4px}
+  .qfr-item p{margin:0; color:#3c4a55; font-size:.98rem}
+
+  /* ---------- growth flagship ---------- */
+  .growth-lead{font-family:var(--serif); font-size:1.22rem; line-height:1.4; color:var(--ink); margin:0 0 16px}
+  .growth-body{color:#3c4a55; font-size:1.05rem; margin:0}
+  .stepflow{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:24px}
+  .stepflow span{background:var(--peach); border:1px solid #ffe0c9; color:var(--ink); font-weight:800; font-size:.82rem; padding:8px 14px; border-radius:999px}
+  .stepflow i{color:var(--sky-dark); font-style:normal; font-weight:800}
+
+  /* ---------- why endo statement + interests ---------- */
+  .statement{max-width:760px; background:var(--card); border:1px solid #f1e8d4; border-left:5px solid var(--green); border-radius:var(--r); box-shadow:var(--shadow-sm); padding:34px 38px}
+  .statement p{color:#33414c; font-size:1.06rem; margin:0 0 14px}
+  .statement p:first-child{font-family:var(--serif); font-size:1.3rem; color:var(--ink); margin-bottom:16px}
+  .statement p:last-child{margin-bottom:0}
+  .interests{max-width:760px; margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; gap:14px}
+  .interests .ilab{font-weight:800; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+  .interest-chips{display:flex; flex-wrap:wrap; gap:10px}
+  .interest-chips span{background:#e7f7ec; border:1px solid #c9ecd4; color:var(--green-dark); font-weight:700; font-size:.86rem; padding:8px 14px; border-radius:999px}
+
   /* ---------- AWARDS ---------- */
   .awards-grid{grid-template-columns:repeat(3,1fr)}
   .award{padding:26px; position:relative; overflow:hidden}
@@ -251,7 +273,7 @@
     .about-photo{max-width:360px; margin:0 auto}
     .awards-grid{grid-template-columns:1fr 1fr}
     .gallery{grid-template-columns:repeat(2,1fr)}
-    .g-tall{grid-row:auto} .g-wide,.g-span3,.g-span2{grid-column:span 2}
+    .g-tall{grid-row:auto} .gallery figure{grid-column:span 1}
     .navlinks{display:none; position:absolute; top:70px; right:16px; left:16px; flex-direction:column;
       background:#fff; border:1px solid #f0e7d2; border-radius:20px; padding:12px; box-shadow:var(--shadow); align-items:stretch}
     .navlinks.open{display:flex}
@@ -285,9 +307,9 @@
       <a href="#about">About</a>
       <a href="#journey">Journey</a>
       <a href="#research">Research</a>
-      <a href="#app">Growth App</a>
+      <a href="#growth">Growth</a>
+      <a href="#whyendo">Why Endo</a>
       <a href="#awards">Awards</a>
-      <a href="#gallery">Gallery</a>
       <a href="#contact" class="nav-cta">Contact</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
@@ -316,7 +338,7 @@
 
       <div class="mascot-stage">
         <div class="mascot-disc"></div>
-        <div class="float-chip fc-1">First-Class Honors</div>
+        <div class="float-chip fc-1">Growth &amp; development</div>
         <div class="float-chip fc-2">Published · AJP 2025</div>
         <!-- Chubby, kind doctor cradling a baby -->
         <svg class="mascot-svg" viewBox="0 0 320 340" role="img" aria-label="Cute kawaii cartoon of a chubby, friendly doctor gently holding a happy baby">
@@ -412,15 +434,9 @@
       <div class="about-text reveal" data-d="1">
         <span class="eyebrow">About</span>
         <h2 style="font-size:clamp(1.8rem,4vw,2.6rem); margin:14px 0 12px">Pediatrician.</h2>
-        <p><b>Wongsathon Seehiranwong, M.D.</b> — known as Volks — is a pediatrician at Prachuap Khiri Khan Hospital. He trained at the Faculty of Medicine, Vajira Hospital, Navamindradhiraj University, graduating with <b>First-Class Honors</b>.</p>
-        <p>Through his pediatric residency he was recognized as an <b>Outstanding Resident in both his second and third years</b>, and was voted the favorite resident of the neonatal ward.</p>
-        <p>At Vajira Hospital he led <b>first-author research</b> that won the national pediatric resident research competition, and he built a pediatric growth calculator now used by clinical teams — and is furthering his training toward pediatric endocrinology.</p>
-        <div class="stat-row">
-          <div class="stat"><b>3.72</b><span>MD, First-Class Honors</span></div>
-          <div class="stat"><b>1st</b><span>Resident Research · Vajira, 2025</span></div>
-          <div class="stat"><b>Top</b><span>Poster · PST 2025</span></div>
-          <div class="stat"><b>×2</b><span>Outstanding Resident</span></div>
-        </div>
+        <p><b>Wongsathon Seehiranwong</b>, known as Volks, is a pediatrician at Prachuap Khiri Khan Hospital. He trained at the Faculty of Medicine, Vajira Hospital, Navamindradhiraj University.</p>
+        <p>He gravitates toward the parts of pediatrics that unfold over time. What he enjoys most is following a child across visits: reading how they respond to treatment, adjusting, and seeing whether a plan actually changes the way they grow. When a case is puzzling, he works back to the underlying physiology and pieces the scattered findings into a line of reasoning.</p>
+        <p>That instinct carries outside the consult room. When a repetitive task starts eating into clinic time, his first thought is to build something that handles it, so the minutes go back to listening and explaining. His growth calculator began exactly that way.</p>
       </div>
     </div>
   </div>
@@ -433,7 +449,7 @@
     <div class="section-head reveal">
       <span class="eyebrow">Education &amp; training</span>
       <h2>Education &amp; experience</h2>
-      <p>Medical education and pediatric practice across Thailand.</p>
+      <p>Medical school, residency, and clinical practice, with a growing pull toward the problems that reward follow-up over time.</p>
     </div>
     <div class="journey-grid">
       <div class="reveal">
@@ -483,21 +499,21 @@
   </div>
 </section>
 
-<!-- ============ RESEARCH + APP ============ -->
+<!-- ============ RESEARCH ============ -->
 <section id="research">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Research &amp; tools</span>
-      <h2>Research &amp; clinical tools</h2>
-      <p>Peer-reviewed research alongside practical tools built for everyday pediatric practice.</p>
+      <span class="eyebrow">Research</span>
+      <h2>Research</h2>
+      <p>A practical question from the newborn nursery, followed through to a published answer.</p>
     </div>
     <div class="feat">
-      <!-- RESEARCH -->
+      <!-- PAPER -->
       <div class="card feat-card lift reveal">
-        <span class="kicker k-blue">Published research · First author</span>
+        <span class="kicker k-blue">Published · First author</span>
         <h3>Timing of Newborn Hearing Screening &amp; Its Effect on Passing Rates</h3>
         <div class="meta">American Journal of Perinatology &nbsp;·&nbsp; <em>August 2025</em></div>
-        <p>A prospective cohort of 408 newborns pinpointing the best time for TEOAE hearing screening — showing that a short wait dramatically cuts false positives and unnecessary follow-ups. Cesarean and preterm babies passed modestly later.</p>
+        <p>A prospective cohort of 408 newborns, testing when transient-evoked otoacoustic emission (TEOAE) screening should be done to keep false positives low.</p>
         <div class="paperstat">
           <div><b>53.7%</b><span>pass &lt; 24 h</span></div>
           <div><b>92.6%</b><span>pass 36–48 h</span></div>
@@ -506,18 +522,81 @@
         <a class="link-btn lb-blue" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12995438/" target="_blank" rel="noopener">Read the paper →</a>
       </div>
 
-      <!-- APP -->
-      <div class="card feat-card appface lift reveal" data-d="1" id="app">
-        <span class="kicker k-green">Clinical tool · Built by Volks</span>
-        <h3 style="color:#fff">Pediatric Growth Calculator</h3>
-        <div class="meta" style="color:#dfe9ee">Anthropometry &amp; nutrition tracking tool</div>
-        <p>A hands-on tool I built for busy pediatric teams. Enter a child's age, weight, and height — it instantly returns nutritional status, IBW, weight-for-age, weight-for-height, height-for-age, BMI and BMI-Z.</p>
+      <!-- HOW IT THINKS: question / finding / relevance -->
+      <div class="card feat-card lift reveal" data-d="1">
+        <div class="qfr">
+          <div class="qfr-item">
+            <span class="lab">The question</span>
+            <p>When is the right time to screen a newborn's hearing so that healthy babies are not flagged as failures?</p>
+          </div>
+          <div class="qfr-item">
+            <span class="lab">The finding</span>
+            <p>Pass rates rose steadily with age at screening, from 53.7% before 24 hours to 99.3% after 48 hours. Babies born by cesarean, and those born preterm, passed a little later.</p>
+          </div>
+          <div class="qfr-item">
+            <span class="lab">Why it matters</span>
+            <p>A short, deliberate wait before screening means fewer false alarms, fewer repeat visits, and less worry for families, with no extra equipment or cost.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROWTH TOOL (flagship) ============ -->
+<section id="growth">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Clinical innovation</span>
+      <h2>A growth tool, built from a clinical problem</h2>
+      <p>Turning a repetitive clinical task into more time for patient care.</p>
+    </div>
+    <div class="feat">
+      <!-- narrative -->
+      <div class="reveal">
+        <p class="growth-lead">In a busy outpatient clinic, growth assessment is one of the first things to get rushed. Plotting curves by hand takes time, and when the room is full that step can be delayed, simplified, or skipped. A child can quietly lose the chance for a fuller assessment and earlier recognition of a growth problem.</p>
+        <p class="growth-body">Volks built the Pediatric Growth Calculator to take that friction away. The calculation is the repetitive part a computer does well. The thinking, the explaining, and the decisions made with a family are the parts that should get the time back.</p>
+        <div class="stepflow">
+          <span>Clinical problem</span><i>&rarr;</i><span>Technology</span><i>&rarr;</i><span>Efficiency</span><i>&rarr;</i><span>Better care</span>
+        </div>
+      </div>
+      <!-- tool card -->
+      <div class="card feat-card appface lift reveal" data-d="1">
+        <span class="kicker k-green">Pediatric Growth Calculator</span>
+        <h3 style="color:#fff">Age, weight, height in. A full picture out.</h3>
+        <div class="meta" style="color:#dfe9ee">Instant anthropometry against WHO &amp; Thai references</div>
+        <p>Returns nutritional status, IBW, weight-for-age, weight-for-height, height-for-age, BMI and BMI-Z in one step.</p>
         <div class="chip-list">
           <div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> WHO (2006) &amp; Thai (2564) reference standards</div>
           <div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Ages 1 month to 18 years</div>
-          <div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Fast, consistent growth &amp; nutrition follow-up</div>
+          <div><span class="ok"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Consistent growth &amp; nutrition follow-up</div>
         </div>
         <a class="link-btn lb-green" href="https://docs.google.com/spreadsheets/d/1ItY7BSavZIJ6L9iUYl_OpVpw3GwNXGvB/edit" target="_blank" rel="noopener">Open the tool →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY PEDIATRIC ENDOCRINOLOGY ============ -->
+<section id="whyendo">
+  <div class="wrap">
+    <div class="section-head reveal" style="max-width:720px">
+      <span class="eyebrow">Why pediatric endocrinology</span>
+      <h2>Where the science meets the person</h2>
+    </div>
+    <div class="statement reveal">
+      <p>Pediatric endocrinology fits both who I am and how I practice.</p>
+      <p>I like the science: physiology, and the way separate clues connect into a line of reasoning. But I care just as much about the person in the room. Every child and family arrives with a different lifestyle and set of constraints, and I find the real work is balancing what the guidelines recommend with what a family can realistically do.</p>
+      <p>I am drawn to problems that reward careful thinking and adjustment over time, and I value being able to see whether treatment genuinely changes a child's life as they grow. Growth, obesity, and metabolic conditions ask for exactly that: the science, and an understanding of the child and family as people.</p>
+      <p>I also have my own experience with obesity and diabetes. It does not make me an expert in anyone else's illness, but it showed me how much more these conditions are than a number or a prescription, and it made me want to understand them more deeply.</p>
+    </div>
+    <div class="interests reveal" data-d="1">
+      <span class="ilab">Clinical interests</span>
+      <div class="interest-chips">
+        <span>Growth &amp; puberty</span>
+        <span>Pediatric obesity</span>
+        <span>Diabetes</span>
+        <span>Metabolic disorders</span>
       </div>
     </div>
   </div>
@@ -533,10 +612,8 @@
       <p>Recognition for research, clinical performance, and teaching.</p>
     </div>
     <div class="grid awards-grid">
-      <div class="card award lift reveal"><span class="yr">2025</span><div class="ico" style="background:#fff3d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7.5 22l4.5-2.6L16.5 22 15 14.5"/></svg></div><h4>Research Award — 1st Place</h4><p>9th Annual Pediatric Resident Research Competition, Vajira Hospital</p></div>
-      <div class="card award lift reveal" data-d="1"><span class="yr">2025</span><div class="ico" style="background:#e6f6fd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7.5 22l4.5-2.6L16.5 22 15 14.5"/></svg></div><h4>Top Poster Presentation</h4><p>90th Annual Meeting of the Pediatric Society of Thailand</p></div>
-      <div class="card award lift reveal" data-d="2"><span class="yr">2019</span><div class="ico" style="background:#e7f7ec"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1 2.7 2.6 6 2.6s6-1.6 6-2.6v-4.5"/></svg></div><h4>First-Class Honors</h4><p>Doctor of Medicine, Navamindradhiraj University · GPA 3.72</p></div>
-      <div class="card award lift reveal"><span class="yr">'23·'24</span><div class="ico" style="background:#fff3d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6L7.1 21l.9-5.5-4-3.9 5.5-.8z"/></svg></div><h4>Outstanding Resident ×2</h4><p>Years 2 &amp; 3, Dept. of Pediatrics, Vajira Hospital</p></div>
+      <div class="card award lift reveal"><span class="yr">2025</span><div class="ico" style="background:#fff3d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7.5 22l4.5-2.6L16.5 22 15 14.5"/></svg></div><h4>Research Award, 1st Place</h4><p>9th Annual Pediatric Resident Research Competition, Vajira Hospital</p></div>
+      <div class="card award lift reveal" data-d="1"><span class="yr">2025</span><div class="ico" style="background:#e6f6fd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7.5 22l4.5-2.6L16.5 22 15 14.5"/></svg></div><h4>Top Poster Presentation</h4><p>90th Annual Meeting of the Pediatric Society of Thailand</p></div>      <div class="card award lift reveal"><span class="yr">'23·'24</span><div class="ico" style="background:#fff3d6"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6L7.1 21l.9-5.5-4-3.9 5.5-.8z"/></svg></div><h4>Outstanding Resident ×2</h4><p>Years 2 &amp; 3, Dept. of Pediatrics, Vajira Hospital</p></div>
       <div class="card award lift reveal" data-d="1"><span class="yr">2024</span><div class="ico" style="background:#ffe6ea"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0l-1.7 1.7-1.7-1.7a5 5 0 1 0-7.1 7.1l8.8 8.8 8.8-8.8a5 5 0 0 0 0-7.1Z"/></svg></div><h4>Ward-Favorite Resident</h4><p>Voted favorite resident of the neonatal ward</p></div>
       <div class="card award lift reveal" data-d="2"><span class="yr">Instr.</span><div class="ico" style="background:#e6f6fd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 14v1a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg></div><h4>PALS &amp; NCPR Instructor</h4><p>Hands-on resuscitation workshops for nurses &amp; staff</p></div>
     </div>
@@ -549,14 +626,13 @@
     <div class="section-head reveal">
       <span class="eyebrow">Gallery</span>
       <h2>Selected moments</h2>
-      <p>Graduation, research awards, and resuscitation-workshop teaching.</p>
+      <p>Teaching resuscitation workshops, and presenting research.</p>
     </div>
     <div class="gallery reveal">
-      <figure class="g-span2 g-tall"><img src="assets/research-poster.jpg" alt="Volks with his top research poster and certificate"><figcaption>Top Poster · Pediatric Society of Thailand 2025</figcaption></figure>
-      <figure class="g-span2"><img src="assets/graduation.jpg" alt="Volks receiving his medical degree at the royal graduation ceremony"><figcaption>Royal graduation ceremony</figcaption></figure>
-      <figure class="g-span2"><img src="assets/research-award.jpg" alt="Volks receiving 1st place research award"><figcaption>Research Award — 1st Place</figcaption></figure>
-      <figure class="g-span2"><img src="assets/pals-workshop.jpg" alt="Volks teaching at a PALS workshop"><figcaption>PALS workshop — instructor</figcaption></figure>
-      <figure class="g-span2"><img src="assets/ncpr-workshop.jpg" alt="Volks at an NCPR workshop"><figcaption>NCPR workshop — instructor</figcaption></figure>
+      <figure class="g-span3"><img src="assets/pals-workshop.jpg" alt="Volks teaching at a PALS resuscitation workshop"><figcaption>PALS workshop, instructor</figcaption></figure>
+      <figure class="g-span3"><img src="assets/ncpr-workshop.jpg" alt="Volks teaching at an NCPR workshop"><figcaption>NCPR workshop, instructor</figcaption></figure>
+      <figure class="g-span3"><img src="assets/research-poster.jpg" alt="Volks with his research poster"><figcaption>Top poster, Pediatric Society of Thailand 2025</figcaption></figure>
+      <figure class="g-span3"><img src="assets/research-award.jpg" alt="Volks receiving the first-place resident research award"><figcaption>Resident research award, first place</figcaption></figure>
     </div>
   </div>
 </section>
